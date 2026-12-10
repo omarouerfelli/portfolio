@@ -268,7 +268,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cyan)}
 <article class="glass card rv" style="--i:3;--c:var(--green)"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Sécurisation des flux</h3><p class="mute">Protection des échanges de données et optimisation des processus internes.</p></article>
 </div>
 <div class="cv rv" style="margin-top:40px"><div style="position:relative"><h2>Mon CV</h2><p style="color:#dbe8ff;margin-top:6px">Formation, alternance et compétences techniques sur une page.</p></div>
-<a class="btn mag" href="https://316e6e07-6c1a-4bfa-9abd-3e8795150ea3.filesusr.com/ugd/65f82c_55b91ed5c52b4c7883b8869e41f5b65b.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9m-4-4 4 4 4-4M2 14h12"/></svg>Télécharger le CV</a></div>
+<a class="btn mag" href="CV_Omar_Ouerfelli.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9m-4-4 4 4 4-4M2 14h12"/></svg>Télécharger le CV</a></div>
 </div></div>
 </section>
 
@@ -366,7 +366,7 @@ const ATELIERS=[
 {t:'Services DNS',d:'Résolution de noms, configuration des zones directes et inverses.',g:'dns'},
 {t:'Configuration DHCP',d:'Attribution automatique des adresses IP et gestion des baux.',g:'dhcp'}];
 const PROJETS=[
-{id:'pf',t:'pfSense',d:"Installation et configuration d'un pare-feu pour sécuriser le réseau d'une entreprise.",g:'fw',k:'Présentation .odt'},
+{id:'pf',t:'pfSense',d:"Installation et configuration d'un pare-feu pour sécuriser le réseau d'une entreprise.",g:'fw',nolink:true},
 {id:'ad',t:'Windows Server AD',d:'Gestion centralisée des utilisateurs et des ressources avec Active Directory, déploiement de GPO.',g:'ad'},
 {id:'dns',t:'Config DNS Linux',d:"Administration de Debian : configuration d'Apache, du DNS et de serveurs mail sécurisés.",g:'linux'},
 {id:'dock',t:'Conteneurisation',d:'Conteneurisation des applications et automatisation des déploiements pour optimiser la production.',g:'dock',soon:true}];
@@ -400,7 +400,7 @@ $('stats').innerHTML=STATS.map(([n,l],i)=>`<div class="glass card stat rv" style
 $('certs').innerHTML=`<a href="https://www.credly.com/badges/8bf3575f-6cca-4ed9-80fa-ed0473d919f1" target="_blank" rel="noopener" class="glass card cert rv" style="--i:1;--t:0s;text-decoration:none;align-items:center;text-align:center"><img class="badge" src="https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/linkedin_thumb_I2CS__1_.png" alt="Badge Cisco Introduction to Cybersecurity" loading="lazy" style="width:120px;height:120px;margin:0 auto;animation:float 4s ease-in-out infinite;border-radius:14px"><h3 style="margin-top:8px">Introduction to Cybersecurity</h3><p class="mute" style="font-size:14px;margin:0">Cisco · NetAcad · déc. 2026</p><span class="tag" style="align-self:center;margin-top:8px">Vérifier sur Credly ↗</span></a>`;
 $('car').innerHTML=ATELIERS.map(a=>`<article class="glass card"><div class="ill">${ill(a.g)}</div><h3>${a.t}</h3><p class="mute">${a.d}</p></article>`).join('');
 $('dots').innerHTML=ATELIERS.map((a,i)=>`<button aria-label="Aller à ${a.t}" data-i="${i}"></button>`).join('');
-$('proj').innerHTML=PROJETS.map((p,i)=>`<article class="glass card rv" id="p-${p.id}" style="--i:${i}"><div class="ill">${ill(p.g)}</div><div class="bd"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${p.t}</h3>${p.soon?'<span class="pill">À venir</span>':''}</div><p class="mute">${p.d}</p>${p.soon?'':`<a class="btn mag" href="${WIX}">Voir le projet${p.k?` · ${p.k}`:''}</a>`}</div></article>`).join('');
+$('proj').innerHTML=PROJETS.map((p,i)=>`<article class="glass card rv" id="p-${p.id}" style="--i:${i}"><div class="ill">${ill(p.g)}</div><div class="bd"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${p.t}</h3>${p.soon?'<span class="pill">À venir</span>':''}</div><p class="mute">${p.d}</p>${p.soon||p.nolink?'':`<a class="btn mag" href="${WIX}">Voir le projet${p.k?` · ${p.k}`:''}</a>`}</div></article>`).join('');
 $('veille').innerHTML=VEILLE.map((v,i)=>`<article class="glass card rv" style="--i:${i%3};--c:${v.c}"><div class="ico"><svg viewBox="0 0 24 24">${v.i}</svg></div><h3>${v.t}</h3><p class="mute">${v.d}</p>${v.s.length?`<div class="src">${v.s.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div>`:''}</article>`).join('');
 $('ill-net').innerHTML=ill('net');$('ill-sys').innerHTML=ill('sys');
 
